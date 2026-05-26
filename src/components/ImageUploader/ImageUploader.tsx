@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useCanvas } from '../../util/';
 import './ImageUploader.scss';
-import defaultImage from '../../assets/Nightshade.png';
+import defaultImage from '../../assets/nudibranch.jpg';
 
 
 // Component for uploading image 
@@ -18,7 +18,7 @@ export const ImageUploader: React.FC = () => {
             const defaultImageUrl = (typeof defaultImage === 'string') ? defaultImage : (defaultImage.src ?? '');
             const response = await fetch(defaultImageUrl);
             const blob = await response.blob();
-            const file = new File([blob], "Nightshade.png", { type: blob.type });
+            const file = new File([blob], "nudibranch.jpg", { type: blob.type });
             writeImage(file);
             console.log("useEffect running, default image set");
         }
